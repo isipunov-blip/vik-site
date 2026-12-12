@@ -24,6 +24,7 @@
     </a>
     <nav class="nav">
       <a href="#services">Услуги</a>
+      <a href="#select">Подбор</a>
       <a href="#prices">Цены</a>
       <a href="#calc">Калькулятор</a>
       <a href="#works">Работы</a>
@@ -156,6 +157,104 @@
             <div><dt>Краном</dt><dd>6 000 ₽</dd></div>
           </dl>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ПОДБОР КОНДИЦИОНЕРА ================= -->
+  <section class="section section--alt" id="select">
+    <div class="wrap">
+      <h2 class="section__title">Подобрать кондиционер</h2>
+      <p class="section__lead">Ответьте на четыре вопроса — покажем нужную мощность и ориентир по цене.
+        Ничего печатать не нужно, всё выбором.</p>
+
+      <div class="select">
+        <form class="select__form" id="selectForm" autocomplete="off">
+
+          <div class="q">
+            <label class="q__label" for="area">Площадь комнаты
+              <b><output id="areaOut">20</output> м²</b>
+            </label>
+            <input class="range" type="range" id="area" min="8" max="60" step="1" value="20">
+          </div>
+
+          <div class="q">
+            <span class="q__label">Что за помещение</span>
+            <div class="chips" data-group="room">
+              <button type="button" class="chip is-active" data-value="bedroom">Спальня</button>
+              <button type="button" class="chip" data-value="living">Гостиная</button>
+              <button type="button" class="chip" data-value="kitchen">Кухня</button>
+              <button type="button" class="chip" data-value="office">Офис</button>
+              <button type="button" class="chip" data-value="tech">Техпомещение</button>
+            </div>
+          </div>
+
+          <div class="q">
+            <span class="q__label">Окна на солнце</span>
+            <div class="chips" data-group="sun">
+              <button type="button" class="chip" data-value="full">Да, целый день</button>
+              <button type="button" class="chip" data-value="partial">Утром или вечером</button>
+              <button type="button" class="chip is-active" data-value="none">Нет</button>
+            </div>
+          </div>
+
+          <div class="q">
+            <span class="q__label">Сколько человек обычно бывает</span>
+            <div class="chips" data-group="people">
+              <button type="button" class="chip is-active" data-value="2">1–2</button>
+              <button type="button" class="chip" data-value="4">3–4</button>
+              <button type="button" class="chip" data-value="5">Больше</button>
+            </div>
+          </div>
+
+          <details class="more">
+            <summary>Уточнить, если знаете</summary>
+            <div class="more__body">
+              <div class="q">
+                <span class="q__label">Высота потолка</span>
+                <div class="chips" data-group="ceiling">
+                  <button type="button" class="chip is-active" data-value="normal">До 3 м</button>
+                  <button type="button" class="chip" data-value="high">Выше 3 м</button>
+                </div>
+              </div>
+
+              <div class="q">
+                <span class="q__label">Техника в комнате</span>
+                <div class="chips chips--multi">
+                  <label class="chip chip--check"><input type="checkbox" id="hasTv"> Телевизор</label>
+                  <label class="chip chip--check"><input type="checkbox" id="hasPc"> Компьютер</label>
+                  <label class="chip chip--check"><input type="checkbox" id="hasServer"> Сервер</label>
+                </div>
+              </div>
+
+              <div class="q">
+                <span class="q__label">Тип монтажа</span>
+                <div class="chips" data-group="mount">
+                  <button type="button" class="chip is-active" data-value="wall">Настенный</button>
+                  <button type="button" class="chip" data-value="duct">Канальный</button>
+                  <button type="button" class="chip" data-value="cassette">Кассетный</button>
+                  <button type="button" class="chip" data-value="mobile">Мобильный</button>
+                </div>
+              </div>
+            </div>
+          </details>
+
+        </form>
+
+        <aside class="result" aria-live="polite">
+          <span class="result__hint">Подойдёт кондиционер класса</span>
+          <div class="result__class" id="resClass">09</div>
+          <p class="result__power" id="resPower">2,6 кВт · 9000 BTU</p>
+          <p class="result__price" id="resPrice">Ориентир по оборудованию: 30 000 – 42 000 ₽</p>
+          <p class="result__why" id="resWhy">20 м² × 100 Вт, два человека.</p>
+          <p class="result__note" id="resNote"></p>
+          <div class="result__actions">
+            <a class="btn btn--primary" href="#calc">Смета монтажа</a>
+            <a class="btn btn--soft" href="tel:+79108780488">Позвонить</a>
+          </div>
+          <p class="result__disclaimer">Расчёт предварительный: точную мощность уточняем на замере —
+            важны остекление, толщина стен и техника.</p>
+        </aside>
       </div>
     </div>
   </section>

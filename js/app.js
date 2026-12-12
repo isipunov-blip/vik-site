@@ -111,4 +111,153 @@
   /* ---------- Год в подвале ---------- */
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
+
+  /* ============================================================
+     Подбор кондиционера
+     ------------------------------------------------------------
+     Ориентировочные цены на оборудование (только сплит-системы,
+     без монтажа). Замените на свои — они в одном месте.
+     ============================================================ */
+  var CLASSES = [
+    { max: 2200, label: '07', power: '2,0 кВт', btu: '7000 BTU', price: [25000, 35000] },
+    { max: 2800, label: '09', power: '2,6 кВт', btu: '9000 BTU', price: [30000, 42000] },
+    { max: 3700, label: '12', power: '3,5 кВт', btu: '12000 BTU', price: [38000, 52000] },
+    { max: 5300, label: '18', power: '5,0 кВт', btu: '18000 BTU', price: [55000, 75000] },
+    { max: 7200, label: '24', power: '7,0 кВт', btu: '24000 BTU', price: [75000, 100000] }
+  ];
+
+  var selectForm = document.getElementById('selectForm');
+  var resClass = document.getElementById('resClass');
+  var resPower = document.getElementById('resPower');
+  var resPrice = document.getElementById('resPrice');
+  var resWhy = document.getElementById('resWhy');
+  var resNote = document.getElementById('resNote');
+  var areaInput = document.getElementById('area');
+  var areaOut = document.getElementById('areaOut');
+
+  var pick = {
+    area: 20,
+    room: 'bedroom',
+    sun: 'none',
+    people: 2,
+    ceiling: 'normal',
+    mount: 'wall',
+    tv: false,
+    pc: false,
+    server: false
+  };
+
+  var ROOM_NAMES = {
+    bedroom: 'спальня',
+    living: 'гостиная',
+    kitchen: 'кухня',
+    office: 'офис',
+    tech: 'техпомещение'
+  };
+
+  function money(n) {
+    return n.toLocaleString('ru-RU');
+  }
+
+  function capacityWatt() {
+    var q = pick.area * 100;
+    if (pick.ceiling === 'high') q *= 1.15;
+    if (pick.sun === 'full') q *= 1.15;
+    else if (pick.sun === 'partial') q *= 1.07;
+    q += pick.people * 100;
+    if (pick.tv) q += 200;
+    if (pick.pc) q += 300;
+    if (pick.server) q += 500;
+    if (pick.room === 'kitchen' || pick.room === 'tech') q += 300;
+    return Math.round(q);
+  }
+
+  function renderSelect() {
+    if (!resClass) return;
+
+    var q = capacityWatt();
+    var found = null;
+    for (var i = 0; i < CLASSES.length; i++) {
+      if (q <= CLASSES[i].max) { found = CLASSES[i]; break; }
+    }
+
+    if (!found) {
+      resClass.textContent = 'проект';
+      resClass.classList.add('result__class--big');
+      resPower.textContent = 'больше 7,0 кВт';
+      resPrice.textContent = 'Нужен индивидуальный расчёт';
+      resNote.textContent = 'Для такой площади одного настенного блока мало — нужен проект: несколько блоков или полупромышленная система.';
+    } else {
+      resClass.textContent = found.label;
+      resClass.classList.remove('result__class--big');
+      resPower.textContent = found.power + ' · ' + found.btu;
+      resPrice.textContent = 'Ориентир по оборудованию: ' + money(found.price[0]) + ' – ' + money(found.price[1]) + ' ₽';
+
+      var note = '';
+      if (pick.mount === 'duct' || pick.mount === 'cassette') {
+        note = 'Канальный и кассетный тип подбирается по проекту — мощность может отличаться.';
+      } else if (pick.mount === 'mobile') {
+        note = 'Мобильный кондиционер подбирается иначе — уточните по телефону.';
+      } else if (pick.server) {
+        note = 'Серверное оборудование даёт много тепла — лучше отдельный расчёт.';
+      }
+      resNote.textContent = note;
+    }
+
+    /* почему именно столько */
+    var parts = [pick.area + ' м² × 100 Вт'];
+    if (pick.ceiling === 'high') parts.push('потолок выше 3 м +15 %');
+    if (pick.sun === 'full') parts.push('солнце весь день +15 %');
+    else if (pick.sun === 'partial') parts.push('солнце часть дня +7 %');
+    if (pick.room === 'kitchen') parts.push('кухня +300 Вт');
+    if (pick.room === 'tech') parts.push('техпомещение +300 Вт');
+    parts.push('люди: ' + pick.people + ' × 100 Вт');
+    if (pick.tv) parts.push('телевизор +200 Вт');
+    if (pick.pc) parts.push('компьютер +300 Вт');
+    if (pick.server) parts.push('сервер +500 Вт');
+
+    resWhy.textContent = 'Почему: ' + parts.join(', ') + '.';
+  }
+
+  if (selectForm) {
+    if (areaInput) {
+      areaInput.addEventListener('input', function () {
+        pick.area = parseInt(areaInput.value, 10) || 0;
+        if (areaOut) areaOut.textContent = pick.area;
+        renderSelect();
+      });
+    }
+
+    selectForm.addEventListener('click', function (e) {
+      var chip = e.target.closest('.chip');
+      if (!chip) return;
+      var group = chip.closest('.chips');
+      if (!group) return;
+      var key = group.getAttribute('data-group');
+      if (!key) return;
+
+      var value = chip.getAttribute('data-value');
+      if (!value) return;
+
+      var siblings = group.querySelectorAll('.chip');
+      for (var i = 0; i < siblings.length; i++) siblings[i].classList.remove('is-active');
+      chip.classList.add('is-active');
+
+      if (key === 'people') pick.people = parseInt(value, 10) || 2;
+      else pick[key] = value;
+
+      renderSelect();
+    });
+
+    selectForm.addEventListener('change', function (e) {
+      var id = e.target && e.target.id;
+      if (!id) return;
+      if (id === 'hasTv') pick.tv = e.target.checked;
+      if (id === 'hasPc') pick.pc = e.target.checked;
+      if (id === 'hasServer') pick.server = e.target.checked;
+      renderSelect();
+    });
+
+    renderSelect();
+  }
 })();

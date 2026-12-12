@@ -616,6 +616,52 @@ a.contact-list__value:hover { color: var(--brand); text-decoration: none; }
   line-height: 1.5;
 }
 
+/* ---------- Каталог моделей ---------- */
+.filters { margin-bottom: 20px; }
+
+.catalog { display: grid; gap: 16px; }
+
+.catalog__group {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  box-shadow: var(--shadow-sm);
+}
+.catalog__group h3 {
+  font-size: .95rem;
+  color: var(--brand-2);
+  margin-bottom: 8px;
+}
+.catalog__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--line);
+}
+.catalog__row:last-child { border-bottom: none; }
+.catalog__model { color: var(--ink-soft); }
+.catalog__price { font-weight: 600; white-space: nowrap; }
+.catalog__note { margin-top: 18px; font-size: .85rem; color: var(--muted); }
+
+.result__models { display: grid; gap: 6px; margin-bottom: 16px; }
+.result__models-h {
+  font-size: .78rem;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--muted);
+}
+.result__model {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: .9rem;
+  color: var(--ink-soft);
+}
+.result__model b { color: var(--ink); font-weight: 600; white-space: nowrap; }
+
 /* ---------- Мобильная версия ---------- */
 @media (max-width: 900px) {
   .nav { display: none; }

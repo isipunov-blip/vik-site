@@ -119,11 +119,11 @@
      без монтажа). Замените на свои — они в одном месте.
      ============================================================ */
   var CLASSES = [
-    { max: 2000, label: '07', power: '2,0 кВт', btu: '7000 BTU', price: [25000, 35000] },
-    { max: 2600, label: '09', power: '2,6 кВт', btu: '9000 BTU', price: [30000, 42000] },
-    { max: 3700, label: '12', power: '3,5 кВт', btu: '12000 BTU', price: [38000, 52000] },
-    { max: 5200, label: '18', power: '5,0 кВт', btu: '18000 BTU', price: [55000, 75000] },
-    { max: 7200, label: '24', power: '7,0 кВт', btu: '24000 BTU', price: [75000, 100000] }
+    { max: 2000, label: '07', klass: 7, power: '2,0 кВт', btu: '7000 BTU', price: [25000, 35000] },
+    { max: 2600, label: '09', klass: 9, power: '2,6 кВт', btu: '9000 BTU', price: [30000, 42000] },
+    { max: 3700, label: '12', klass: 12, power: '3,5 кВт', btu: '12000 BTU', price: [38000, 52000] },
+    { max: 5200, label: '18', klass: 18, power: '5,0 кВт', btu: '18000 BTU', price: [55000, 75000] },
+    { max: 7200, label: '24', klass: 24, power: '7,0 кВт', btu: '24000 BTU', price: [75000, 100000] }
   ];
 
   var selectForm = document.getElementById('selectForm');
@@ -132,6 +132,7 @@
   var resPrice = document.getElementById('resPrice');
   var resWhy = document.getElementById('resWhy');
   var resNote = document.getElementById('resNote');
+  var resModels = document.getElementById('resModels');
   var areaInput = document.getElementById('area');
   var areaOut = document.getElementById('areaOut');
 
@@ -195,11 +196,36 @@
       resPower.textContent = 'больше 7,0 кВт';
       resPrice.textContent = 'Нужен индивидуальный расчёт';
       resNote.textContent = 'Для такой площади одного настенного блока мало — нужен проект: несколько блоков или полупромышленная система.';
+      if (resModels) resModels.innerHTML = '';
     } else {
       resClass.textContent = found.label;
       resClass.classList.remove('result__class--big');
       resPower.textContent = found.power + ' · ' + found.btu;
-      resPrice.textContent = 'Ориентир по оборудованию: ' + money(found.price[0]) + ' – ' + money(found.price[1]) + ' ₽';
+
+      /* подходящие модели из каталога, от дешёвых */
+      var sameClass = (window.VIK_CATALOG || []).filter(function (x) {
+        return x.kind === 'split' && x.klass === found.klass;
+      }).sort(function (a, b) { return a.price - b.price; });
+
+      resPrice.textContent = sameClass.length
+        ? 'Оборудование: от ' + money(sameClass[0].price) + ' ₽'
+        : 'Ориентир по оборудованию: ' + money(found.price[0]) + ' – ' + money(found.price[1]) + ' ₽';
+
+      if (resModels) {
+        if (sameClass.length) {
+          var list = sameClass.slice(0, 4);
+          var html = '<span class="result__models-h">Подходящие модели</span>';
+          for (var m = 0; m < list.length; m++) {
+            html += '<div class="result__model">' +
+              '<span>' + list[m].brand + ' ' + list[m].model + '</span>' +
+              '<b>' + money(list[m].price) + ' ₽</b>' +
+              '</div>';
+          }
+          resModels.innerHTML = html;
+        } else {
+          resModels.innerHTML = '';
+        }
+      }
 
       var note = '';
       if (pick.mount === 'duct' || pick.mount === 'cassette') {
@@ -267,4 +293,56 @@
 
     renderSelect();
   }
+  /* ============================================================
+     Каталог моделей
+     ============================================================ */
+  var catalogList = document.getElementById('catalogList');
+  var catalogFilters = document.getElementById('catalogFilters');
+  var catalogKind = 'all';
+
+  function renderCatalog() {
+    if (!catalogList || !window.VIK_CATALOG) return;
+
+    var items = window.VIK_CATALOG.filter(function (x) {
+      if (catalogKind === 'all') return true;
+      if (catalogKind === 'multi') return x.kind === 'multi-out' || x.kind === 'multi-in';
+      return x.kind === catalogKind;
+    });
+
+    var order = [];
+    var groups = {};
+    items.forEach(function (x) {
+      var key = x.brand + ' · ' + x.series;
+      if (!groups[key]) { groups[key] = []; order.push(key); }
+      groups[key].push(x);
+    });
+
+    var html = '';
+    order.forEach(function (key) {
+      html += '<div class="catalog__group"><h3>' + key + '</h3>';
+      groups[key].forEach(function (x) {
+        html += '<div class="catalog__row">' +
+          '<span class="catalog__model">' + x.model + '</span>' +
+          '<span class="catalog__price">' + money(x.price) + ' ₽</span>' +
+          '</div>';
+      });
+      html += '</div>';
+    });
+
+    catalogList.innerHTML = html || '<p class="catalog__note">Ничего не найдено.</p>';
+  }
+
+  if (catalogFilters) {
+    catalogFilters.addEventListener('click', function (e) {
+      var chip = e.target.closest('.chip');
+      if (!chip) return;
+      var siblings = catalogFilters.querySelectorAll('.chip');
+      for (var i = 0; i < siblings.length; i++) siblings[i].classList.remove('is-active');
+      chip.classList.add('is-active');
+      catalogKind = chip.getAttribute('data-kind') || 'all';
+      renderCatalog();
+    });
+  }
+
+  renderCatalog();
 })();

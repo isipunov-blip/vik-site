@@ -25,6 +25,7 @@
     <nav class="nav">
       <a href="#services">Услуги</a>
       <a href="#select">Подбор</a>
+      <a href="#catalog">Каталог</a>
       <a href="#prices">Цены</a>
       <a href="#calc">Калькулятор</a>
       <a href="#works">Работы</a>
@@ -248,6 +249,7 @@
           <p class="result__price" id="resPrice">Ориентир по оборудованию: 30 000 – 42 000 ₽</p>
           <p class="result__why" id="resWhy">Почему: 20 м² × 2,7 м × 35 Вт/м³, люди: 2 × 100 Вт.</p>
           <p class="result__note" id="resNote"></p>
+          <div class="result__models" id="resModels"></div>
           <div class="result__actions">
             <a class="btn btn--primary" href="#calc">Смета монтажа</a>
             <a class="btn btn--soft" href="tel:+79108780488">Позвонить</a>
@@ -256,6 +258,25 @@
             важны остекление, толщина стен и техника.</p>
         </aside>
       </div>
+    </div>
+  </section>
+
+  <!-- ================= КАТАЛОГ МОДЕЛЕЙ ================= -->
+  <section class="section" id="catalog">
+    <div class="wrap">
+      <h2 class="section__title">Каталог моделей</h2>
+      <p class="section__lead">Цены — рекомендуемая розничная стоимость оборудования. Монтаж считается отдельно.</p>
+
+      <div class="chips filters" id="catalogFilters">
+        <button type="button" class="chip is-active" data-kind="all">Все</button>
+        <button type="button" class="chip" data-kind="split">Кондиционеры</button>
+        <button type="button" class="chip" data-kind="multi">Мультисплит</button>
+        <button type="button" class="chip" data-kind="vent">Вентиляция</button>
+      </div>
+
+      <div class="catalog" id="catalogList"></div>
+
+      <p class="catalog__note">Акционные цены уточняйте по телефону — количество по акции ограничено.</p>
     </div>
   </section>
 
@@ -423,6 +444,7 @@
 }
 </script>
 
+<script src="js/catalog.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

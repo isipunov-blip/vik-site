@@ -121,9 +121,9 @@
   var CLASSES = [
     { max: 2000, label: '07', power: '2,0 кВт', btu: '7000 BTU', price: [25000, 35000] },
     { max: 2600, label: '09', power: '2,6 кВт', btu: '9000 BTU', price: [30000, 42000] },
-    { max: 3500, label: '12', power: '3,5 кВт', btu: '12000 BTU', price: [38000, 52000] },
-    { max: 5000, label: '18', power: '5,0 кВт', btu: '18000 BTU', price: [55000, 75000] },
-    { max: 7000, label: '24', power: '7,0 кВт', btu: '24000 BTU', price: [75000, 100000] }
+    { max: 3700, label: '12', power: '3,5 кВт', btu: '12000 BTU', price: [38000, 52000] },
+    { max: 5200, label: '18', power: '5,0 кВт', btu: '18000 BTU', price: [55000, 75000] },
+    { max: 7200, label: '24', power: '7,0 кВт', btu: '24000 BTU', price: [75000, 100000] }
   ];
 
   var selectForm = document.getElementById('selectForm');

@@ -149,6 +149,12 @@ a:hover { text-decoration: underline; }
 }
 .nav a:hover { color: var(--brand); text-decoration: none; }
 
+.topbar__phone-icon {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+
 /* ---------- Мобильное меню ---------- */
 .burger {
   display: none;

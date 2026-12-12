@@ -108,6 +108,38 @@
     });
   }
 
+  /* ---------- Мобильное меню ---------- */
+  var menuToggle = document.getElementById('menuToggle');
+  var mobileMenu = document.getElementById('mobileMenu');
+
+  if (menuToggle && mobileMenu) {
+    var closeMenu = function () {
+      mobileMenu.classList.remove('is-open');
+      menuToggle.classList.remove('is-open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    };
+
+    menuToggle.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = mobileMenu.classList.toggle('is-open');
+      menuToggle.classList.toggle('is-open', open);
+      menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    /* закрываем после выбора раздела */
+    mobileMenu.addEventListener('click', function (e) {
+      if (e.target.closest('a')) closeMenu();
+    });
+
+    /* закрываем по тапу мимо и по Esc */
+    document.addEventListener('click', function (e) {
+      if (!mobileMenu.contains(e.target) && !menuToggle.contains(e.target)) closeMenu();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeMenu();
+    });
+  }
+
   /* ---------- Год в подвале ---------- */
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
